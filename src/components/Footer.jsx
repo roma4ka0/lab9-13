@@ -3,7 +3,7 @@ export default function Footer() {
 
   return (
     <footer className="footer">
-      © {year} — Виконав(ла): Roma
+      © {year} — Виконав(ла): Демидьонок Роман
     </footer>
   );
 }
