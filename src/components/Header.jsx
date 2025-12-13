@@ -1,14 +1,18 @@
+import { useTheme } from "../context/ThemeContext.jsx";
+
 export default function Header() {
+  const { toggleTheme } = useTheme();
+
   return (
     <header className="header">
       <div className="header-inner">
-        <div className="brand">WEB React</div>
-
         <nav className="top-nav">
           <a href="#">Home</a>
-          <a href="#">News</a>
           <a href="#">About</a>
         </nav>
+        <button className="toggle-btn" onClick={toggleTheme}>
+          Змінити тему
+        </button>
       </div>
     </header>
   );
