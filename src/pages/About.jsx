@@ -1,45 +1,43 @@
-import { useMemo, useState } from "react";
-import { useFetchEmployees } from "../hooks/useFetchEmployees.js";
-import EmployeeCard from "../components/EmployeeCard.jsx";
-
-const ENDPOINT = "https://jsonplaceholder.typicode.com/users";
+import { useEffect, useMemo, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import { fetchEmployees } from "../features/employees/employeesThunks";
+import EmployeeCard from "../components/EmployeeCard";
 
 export default function About() {
-  const { data, loading, error } = useFetchEmployees(ENDPOINT);
+  const dispatch = useDispatch();
+  const { items, status, error } = useSelector((s) => s.employees);
   const [q, setQ] = useState("");
 
-  const filtered = useMemo(() => {
-    const list = Array.isArray(data) ? data : [];
-    const query = q.trim().toLowerCase();
-    if (!query) return list;
+  useEffect(() => {
+    if (status === "idle") dispatch(fetchEmployees());
+  }, [status, dispatch]);
 
-    return list.filter((u) => {
-      const name = (u.name || "").toLowerCase();
-      const company = (u.company?.name || "").toLowerCase();
-      return name.includes(query) || company.includes(query);
-    });
-  }, [data, q]);
+  const list = useMemo(() => {
+    const n = q.trim().toLowerCase();
+    const arr = Array.isArray(items) ? items : [];
+    if (!n) return arr;
+    return arr.filter((u) =>
+      u.name.toLowerCase().includes(n) ||
+      u.company?.name?.toLowerCase().includes(n)
+    );
+  }, [items, q]);
+
+  if (status === "loading") return <p>Завантаження…</p>;
+  if (status === "failed") return <p style={{ color: "crimson" }}>Помилка: {error}</p>;
 
   return (
-    <section>
-      <h2>Employees</h2>
-
+    <section className="employees-page">
+      <h2 className="employees-title">Employees</h2>
       <input
-        placeholder="Search by name or company..."
+        className="employee-search"
         value={q}
         onChange={(e) => setQ(e.target.value)}
+        placeholder="Search by name or company"
       />
 
-      {loading && <p>Завантаження…</p>}
-      {error && <p style={{ color: "crimson" }}>{error}</p>}
-
-      {!loading && !error && filtered.length === 0 && (
-        <p>Нічого не знайдено.</p>
-      )}
-
-      <div className="emp-grid">
-        {filtered.map((emp) => (
-          <EmployeeCard key={emp.id} employee={emp} />
+      <div className="employee-list">
+        {list.map((u) => (
+          <EmployeeCard key={u.id} employee={u} />
         ))}
       </div>
     </section>
