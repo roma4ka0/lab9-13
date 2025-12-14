@@ -305,3 +305,55 @@ a {
   color: #dc2626;
   font-size: 13px;
 }
+
+/* ===== EMPLOYEES PAGE ===== */
+
+.employees-page {
+  max-width: 900px;
+}
+
+.employees-title {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+/* Поиск */
+.employee-search {
+  width: 100%;
+  padding: 10px 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  margin-bottom: 20px;
+  font-size: 14px;
+}
+
+/* Список */
+.employee-list {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+/* Карточка */
+.employee-card {
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 16px;
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+.employee-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+}
+
+.employee-name {
+  margin: 0 0 10px;
+  font-size: 18px;
+}
+
+.employee-info p {
+  margin: 4px 0;
+  font-size: 14px;
+}

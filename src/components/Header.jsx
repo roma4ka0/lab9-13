@@ -1,14 +1,28 @@
+import { NavLink } from "react-router-dom";
 import { useTheme } from "../context/ThemeContext.jsx";
 
-export default function Header({ go }) {
+function getNavLinkClass({ isActive }) {
+  return isActive ? "active" : undefined;
+}
+
+export default function Header() {
   const { toggleTheme } = useTheme();
 
   return (
     <header className="header">
       <div className="header-inner">
         <nav className="top-nav">
-          <a href="#" onClick={() => go("home")}>Home</a>
-          <a href="#" onClick={() => go("contacts")}>Contacts</a>
+          <NavLink to="/" end className={getNavLinkClass}>
+            Головна
+          </NavLink>
+
+          <NavLink to="/about" className={getNavLinkClass}>
+            Про нас
+          </NavLink>
+
+          <NavLink to="/contacts" className={getNavLinkClass}>
+            Контакти
+          </NavLink>
         </nav>
 
         <button className="toggle-btn" onClick={toggleTheme}>
